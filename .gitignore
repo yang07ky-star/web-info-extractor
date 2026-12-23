@@ -15,3 +15,6 @@ wheels/
 .coverage.*
 coverage.json
 htmlcov/
+
+# Ruff
+.ruff_cache/

@@ -44,3 +44,18 @@ assert page.count == 1
 
 # 如需实际取回网页，可调用 WebInfoExtractor(timeout=5).extract(url)。
 ```
+
+## 开发与检查
+
+首次克隆后在仓库根目录安装提交钩子。每次提交时，两个钩子会检查整个项目，不会自动改写文件。
+
+```bash
+uv sync --locked
+uv run pre-commit install
+uv run pytest --cov=web_info_extractor --cov-branch --cov-report=term-missing
+uv run ruff check .
+uv run ruff format --check .
+uv run pre-commit run --all-files
+```
+
+测试通过模拟响应验证请求成功、重定向、超时和 HTTP 错误，无需访问外部网站。
